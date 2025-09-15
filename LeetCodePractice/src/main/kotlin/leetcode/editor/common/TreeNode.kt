@@ -1,5 +1,8 @@
 package leetcode.editor.common
 
+import java.util.LinkedList
+import java.util.Queue
+
 class TreeNode {
     var `val`: Int = 0
     var left: TreeNode? = null
@@ -42,6 +45,39 @@ class TreeNode {
                     }
                 }
             }
+            return root
+        }
+
+        fun createRoot2(nums: Array<Int?>): TreeNode? {
+            if (nums.isEmpty() || nums[0] == null) return null
+
+            val root = TreeNode(nums[0]!!)
+            val queue: Queue<TreeNode> = LinkedList()
+            queue.offer(root)
+
+            var index = 1
+            while (index < nums.size && queue.isNotEmpty()) {
+                val current = queue.poll()
+
+                // 左子节点
+                if (index < nums.size) {
+                    if (nums[index] != null) {
+                        current.left = TreeNode(nums[index]!!)
+                        queue.offer(current.left)
+                    }
+                    index++
+                }
+
+                // 右子节点
+                if (index < nums.size) {
+                    if (nums[index] != null) {
+                        current.right = TreeNode(nums[index]!!)
+                        queue.offer(current.right)
+                    }
+                    index++
+                }
+            }
+
             return root
         }
     }
